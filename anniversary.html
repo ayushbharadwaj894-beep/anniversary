@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>6th Month Anniversary ❤️</title>
+
+<style>
+
+body{
+    margin:0;
+    font-family:'Segoe UI',sans-serif;
+    background:#fff6e5;
+    min-height:100vh;
+    overflow-y:auto;
+}
+
+/* Main */
+.container{
+    text-align:center;
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+}
+
+/* Heart */
+.heart-box{
+    font-size:120px;
+    animation:beat 1s infinite;
+}
+
+@keyframes beat{
+    0%{transform:scale(1);}
+    50%{transform:scale(1.2);}
+    100%{transform:scale(1);}
+}
+
+/* Buttons */
+.btn{
+    padding:14px 30px;
+    font-size:18px;
+    background:#d6334a;
+    color:white;
+    border:none;
+    border-radius:30px;
+    cursor:pointer;
+}
+
+/* Note Box */
+#noteBox{
+    display:none;
+    background:white;
+    width:95%;
+    max-width:450px;
+    padding:25px;
+    border-radius:20px;
+    box-shadow:0 0 20px rgba(0,0,0,0.15);
+}
+
+/* Typing */
+#typingText{
+    text-align:left;
+    line-height:1.7;
+}
+
+/* Floating Hearts */
+.heart{
+    position:fixed;
+    font-size:20px;
+    animation:float 6s linear infinite;
+}
+
+@keyframes float{
+    from{bottom:-20px;opacity:0;}
+    to{bottom:100%;opacity:1;}
+}
+
+/* Hint */
+.hint{
+    display:none;
+    color:#d6334a;
+    font-weight:bold;
+    margin:15px;
+    animation:blink 1s infinite;
+}
+
+@keyframes blink{
+    0%{opacity:0;}
+    50%{opacity:1;}
+    100%{opacity:0;}
+}
+
+/* Popup */
+#loveBox{
+    display:none;
+    position:fixed;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    background:white;
+    width:90%;
+    max-width:350px;
+    padding:25px;
+    border-radius:20px;
+    text-align:center;
+    box-shadow:0 0 25px rgba(0,0,0,0.3);
+    z-index:999;
+}
+
+/* Final Page */
+#finalPage{
+    display:none;
+    position:fixed;
+    inset:0;
+    background:linear-gradient(#ffb6c1,#fff);
+    text-align:center;
+    padding-top:120px;
+}
+
+#finalPage h1{
+    font-size:45px;
+    color:#d6334a;
+    animation:pulse 1s infinite;
+}
+
+@keyframes pulse{
+    0%{transform:scale(1);}
+    50%{transform:scale(1.1);}
+    100%{transform:scale(1);}
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- MAIN PAGE -->
+<div class="container" id="mainPage">
+
+    <div class="heart-box" id="bigHeart">❤️</div>
+
+    <button class="btn" id="breakBtn" onclick="startLove()">💔 Break My Heart</button>
+
+    <div id="noteBox">
+
+        <h2>Happy 6th Month Anniversary 💖</h2>
+
+        <div id="typingText"></div>
+
+        <div class="hint" id="hint1">
+        💍 Tap My Promise 💖
+        </div>
+
+        <button class="btn" onclick="showPromise()">💍 My Promise</button>
+
+    </div>
+
+</div>
+
+
+<!-- POPUP -->
+<div id="loveBox">
+
+    <h2>💖 My Forever 💖</h2>
+
+    <p>
+    You are mine… I am yours 😘❤️<br><br>
+    I want to marry only you 💍💞<br>
+    My heart belongs to you forever 🫶
+    </p>
+
+    <div class="hint" id="hint2">
+    😘 Tap I Love You 💕
+    </div>
+
+    <button class="btn" onclick="goFinal()">😘 I Love You</button>
+
+</div>
+
+
+<!-- FINAL PAGE -->
+<div id="finalPage">
+
+    <h1>I LOVE YOU TOO KANDA ❤️😍</h1>
+    <h2>You are my forever 💞</h2>
+
+</div>
+
+
+<script>
+
+/* EMOTIONAL MESSAGE */
+const msg=`
+My dear Kanda,
+
+From the very first day you came into my life,
+everything started feeling different… better… beautiful.
+
+You didn’t just become my girlfriend,
+you became my peace,
+my happiness,
+my safe place,
+my home.
+
+When I’m tired, I think of you.
+When I’m sad, I remember your smile.
+When I’m confused, your voice gives me strength.
+
+You are the reason I believe in love.
+You are the reason I smile without reason.
+You are the reason my heart feels complete.
+
+Thank you for loving me even when I’m difficult.
+Thank you for staying even when things are not perfect.
+Thank you for choosing me every single day.
+
+I know I’m not perfect.
+I make mistakes.
+I get emotional.
+I overthink.
+
+But one thing is always true…
+
+My love for you is pure.
+My heart belongs only to you.
+My future has only one name — yours.
+
+No matter how many problems come,
+no matter how many storms we face,
+I promise I will never leave your hand.
+
+I’ll fight for you.
+I’ll stand with you.
+I’ll grow with you.
+
+You are not just my love…
+You are my forever.
+
+Always yours,
+Always mine,
+Forever us 💖
+`;
+
+let i=0;
+
+/* Start */
+function startLove(){
+
+    bigHeart.style.display="none";
+    breakBtn.style.display="none";
+    noteBox.style.display="block";
+
+    typeText();
+    setInterval(createHeart,600);
+}
+
+/* Typing */
+function typeText(){
+
+    if(i<msg.length){
+
+        typingText.innerHTML+=msg[i].replace("\n","<br>");
+        i++;
+
+        window.scrollTo(0,document.body.scrollHeight);
+
+        setTimeout(typeText,45);
+
+    }else{
+        hint1.style.display="block";
+    }
+}
+
+/* Hearts */
+function createHeart(){
+
+    const h=document.createElement("div");
+    h.className="heart";
+    h.innerHTML="💖";
+    h.style.left=Math.random()*100+"vw";
+
+    document.body.appendChild(h);
+
+    setTimeout(()=>h.remove(),6000);
+}
+
+/* Show Popup */
+function showPromise(){
+
+    hint1.style.display="none";
+    loveBox.style.display="block";
+
+    setTimeout(()=>{
+        hint2.style.display="block";
+    },1000);
+}
+
+/* Final Page */
+function goFinal(){
+
+    loveBox.style.display="none";
+    mainPage.style.display="none";
+    finalPage.style.display="block";
+
+    setInterval(createHeart,400);
+}
+
+</script>
+
+</body>
+</html>
